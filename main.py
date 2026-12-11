@@ -19,12 +19,17 @@ ENTRY = (
     "fold in 200g hot spaghetti."
 )
 
+# Sealed scorer gate for this bounty: 1-160 characters.
+MAX_CHARS = 160
+
 
 def main() -> None:
     text = ENTRY
     data = text.encode("utf-8")
-    if not 1 <= len(text) <= 160:
-        raise SystemExit(f"entry must be 1-160 characters, got {len(text)}")
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise SystemExit(
+            f"entry must be 1-{MAX_CHARS} characters, got {len(text)}"
+        )
     if not text.strip():
         raise SystemExit("entry must not be only whitespace")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
